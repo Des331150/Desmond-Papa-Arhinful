@@ -55,6 +55,9 @@ host or moved without a rebuild.
 - **Direct contact:** email with one-click clipboard copy, a 20-minute intro call, a
   structured project-brief generator that produces a formatted email draft, phone, and
   GitHub.
+- **Theme:** a light/dark toggle in the availability strip. The first visit follows
+  `prefers-color-scheme`; an explicit choice persists in `localStorage`. Print export
+  is always light.
 - **Projects as evidence:** three case studies — Lectiq (deployed), Text Summariser,
   and Gohanbako. Each links to its source.
 - **Skills tied to work:** the Index of Practice groups the real stack into three

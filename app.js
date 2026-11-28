@@ -7,6 +7,56 @@ document.addEventListener('DOMContentLoaded', () => {
   const EMAIL = (document.getElementById('mainEmailText')?.textContent || 'arhinfuldesmondpapa02@gmail.com').trim();
   // ──────────────────────────────────────────────────────────────────────────────
 
+  // 0. Theme toggle. index.html sets the initial data-theme before paint;
+  // this wires the control and remembers an explicit choice.
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    const rootElement = document.documentElement;
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function readStoredTheme() {
+      try {
+        const stored = localStorage.getItem('theme');
+        return stored === 'light' || stored === 'dark' ? stored : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      rootElement.setAttribute('data-theme', theme);
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    }
+
+    applyTheme(rootElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    themeToggle.hidden = false;
+
+    themeToggle.addEventListener('click', () => {
+      const next = rootElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (err) {
+        // Storage can be unavailable (private mode, blocked cookies).
+        // The toggle still works for this page view.
+      }
+    });
+
+    // Follow live OS changes only while the visitor has not made a choice.
+    const onSystemThemeChange = (event) => {
+      if (readStoredTheme()) return;
+      applyTheme(event.matches ? 'dark' : 'light');
+    };
+
+    if (systemDark.addEventListener) {
+      systemDark.addEventListener('change', onSystemThemeChange);
+    } else if (systemDark.addListener) {
+      systemDark.addListener(onSystemThemeChange);
+    }
+  }
+
   // Clipboard write with a fallback for non-secure origins, where navigator.clipboard
   // is undefined and .writeText() would throw a synchronous TypeError.
   function writeToClipboard(text) {

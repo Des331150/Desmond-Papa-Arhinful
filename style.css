@@ -1,28 +1,55 @@
 /* Prototype 2: Studio Monograph Stylesheet (Freelance Product Engineer & Systems Architect) */
 
 :root {
-  --mono-bg: #fcfbf9;
-  --mono-surface: #ffffff;
-  --mono-surface-card: #f8f6f0;
-  --mono-ink: #191715;
-  --mono-ink-light: #4a463f;
-  --mono-ink-muted: #6e685f;
-  --mono-border: #e6e1d6;
-  --mono-border-strong: #191715;
-  --mono-accent: #b43e2b; /* Terracotta vermillion */
-  --mono-accent-soft: #fbf0ee;
-  --mono-accent-hover: #963121;
-  --mono-secondary-accent: #234739; /* Deep spruce green */
-  --mono-secondary-soft: #edf5f1;
+  color-scheme: light;
+
+  --mono-bg: light-dark(#fcfbf9, #171412);
+  --mono-surface: light-dark(#ffffff, #1e1a17);
+  --mono-surface-card: light-dark(#f8f6f0, #241f1b);
+  --mono-surface-hover: light-dark(#f4efe4, #2b2521);
+  --mono-ink: light-dark(#191715, #f2ede4);
+  --mono-ink-light: light-dark(#4a463f, #d3cabc);
+  --mono-ink-muted: light-dark(#6e685f, #a79c8e);
+  --mono-border: light-dark(#e6e1d6, #3b342c);
+  --mono-border-strong: light-dark(#191715, #e8e1d5);
+  --mono-accent: light-dark(#b43e2b, #e68570); /* Terracotta vermillion */
+  --mono-accent-soft: light-dark(#fbf0ee, #3a221d);
+  --mono-accent-hover: light-dark(#963121, #f09b88);
+  --mono-secondary-accent: light-dark(#234739, #8fc3ad); /* Deep spruce green */
+  --mono-secondary-soft: light-dark(#edf5f1, #1e3029);
+  --mono-on-ink: light-dark(#ffffff, #171412);
+  --mono-on-accent: light-dark(#ffffff, #171412);
+  --mono-scrollbar: light-dark(#d8d2c4, #4a4239);
+  --mono-scrollbar-hover: light-dark(#bab2a0, #5d5348);
+  --mono-shadow: light-dark(rgba(25, 23, 21, 0.04), rgba(0, 0, 0, 0.4));
+  --mono-accent-ring: light-dark(rgba(180, 62, 43, 0.22), rgba(230, 133, 112, 0.28));
+  --mono-status-dot: light-dark(#15803d, #4ade80);
+  --mono-status-ring: light-dark(rgba(21, 128, 61, 0.15), rgba(74, 222, 128, 0.22));
+  --mono-status-text: light-dark(#14532d, #9ae6b4);
+  --mono-success-bg: light-dark(#edf7ed, #1c2f22);
+  --mono-success-border: light-dark(#c8e6c9, #33543c);
+  --mono-success-text: light-dark(#1e4620, #b9e0c3);
+
   --mono-serif: "Newsreader", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --mono-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* No-JS fallback: with no data-theme attribute, follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
 /* Browser Surface Theming */
 ::selection {
   background: var(--mono-accent);
-  color: #ffffff;
+  color: var(--mono-on-accent);
 }
 
 ::-webkit-scrollbar {
@@ -33,11 +60,11 @@
   background: var(--mono-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #d8d2c4;
+  background: var(--mono-scrollbar);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #bab2a0;
+  background: var(--mono-scrollbar-hover);
 }
 
 /* Focus states for accessibility */
@@ -99,15 +126,15 @@ body {
 .status-pulse-dot {
   width: 7px;
   height: 7px;
-  background-color: #15803d;
+  background-color: var(--mono-status-dot);
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+  box-shadow: 0 0 0 3px var(--mono-status-ring);
 }
 
 .availability-status {
   font-weight: 600;
-  color: #14532d;
+  color: var(--mono-status-text);
 }
 
 .availability-window {
@@ -120,6 +147,8 @@ body {
   gap: 12px;
   font-family: var(--mono-code);
   font-size: 11px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .tz-pill, .sla-pill {
@@ -127,6 +156,48 @@ body {
   border: 1px solid var(--mono-border);
   padding: 2px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  background: var(--mono-surface);
+  border: 1px solid var(--mono-border);
+  border-radius: 4px;
+  color: var(--mono-ink-muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+/* JS reveals the control; a dead button never shows when scripting is off. */
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  color: var(--mono-ink);
+  border-color: var(--mono-border-strong);
+}
+
+.theme-icon {
+  display: block;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: block;
 }
 
 /* Masthead */
@@ -176,7 +247,7 @@ body {
 
 .btn-quick-copy:hover {
   border-color: var(--mono-border-strong);
-  background: #f4efe4;
+  background: var(--mono-surface-hover);
 }
 
 .btn-quick-copy code {
@@ -344,7 +415,7 @@ body {
   font-weight: 600;
   padding: 9px 18px;
   background: var(--mono-ink);
-  color: #ffffff;
+  color: var(--mono-on-ink);
   border-radius: 4px;
   text-decoration: none;
   transition: background 0.15s ease;
@@ -393,7 +464,7 @@ body {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 8px rgba(25, 23, 21, 0.03);
+  box-shadow: 0 2px 8px var(--mono-shadow);
 }
 
 .tile-label {
@@ -508,7 +579,7 @@ body {
 
 .service-card:hover {
   border-color: var(--mono-border-strong);
-  box-shadow: 0 6px 20px rgba(25, 23, 21, 0.05);
+  box-shadow: 0 6px 20px var(--mono-shadow);
 }
 
 .service-number {
@@ -721,7 +792,7 @@ body {
 .spread-prose p {
   font-size: 15px;
   line-height: 1.65;
-  color: #38342f;
+  color: var(--mono-ink-light);
   margin: 0 0 16px 0;
 }
 
@@ -878,15 +949,15 @@ body {
   0%,
   100% {
     background-color: transparent;
-    box-shadow: 0 0 0 0 rgba(180, 62, 43, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
   18% {
     background-color: var(--mono-accent-soft);
-    box-shadow: 0 0 0 3px rgba(180, 62, 43, 0.22);
+    box-shadow: 0 0 0 3px var(--mono-accent-ring);
   }
   70% {
     background-color: var(--mono-accent-soft);
-    box-shadow: 0 0 0 3px rgba(180, 62, 43, 0.22);
+    box-shadow: 0 0 0 3px var(--mono-accent-ring);
   }
 }
 
@@ -894,7 +965,7 @@ body {
   .pulse-highlight {
     animation: none;
     background-color: var(--mono-accent-soft);
-    box-shadow: 0 0 0 3px rgba(180, 62, 43, 0.22);
+    box-shadow: 0 0 0 3px var(--mono-accent-ring);
   }
 }
 
@@ -946,7 +1017,7 @@ body {
   border: 1px solid var(--mono-border);
   border-radius: 6px;
   padding: 28px;
-  box-shadow: 0 4px 16px rgba(25, 23, 21, 0.03);
+  box-shadow: 0 4px 16px var(--mono-shadow);
 }
 
 .contact-methods-list {
@@ -1013,7 +1084,7 @@ body {
   font-weight: 600;
   padding: 6px 12px;
   background: var(--mono-ink);
-  color: #ffffff;
+  color: var(--mono-on-ink);
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -1048,7 +1119,7 @@ body {
 
 .calendar-booking-btn:hover {
   background: var(--mono-ink);
-  color: #ffffff;
+  color: var(--mono-on-ink);
 }
 
 .channel-links-grid {
@@ -1101,7 +1172,7 @@ body {
   border: 1px solid var(--mono-border);
   border-radius: 6px;
   padding: 28px;
-  box-shadow: 0 4px 16px rgba(25, 23, 21, 0.03);
+  box-shadow: 0 4px 16px var(--mono-shadow);
 }
 
 .generator-header {
@@ -1145,7 +1216,7 @@ body {
   border: 1px solid var(--mono-border);
   border-radius: 4px;
   font-size: 14px;
-  background: #ffffff;
+  background: var(--mono-surface);
   color: var(--mono-ink);
   font-family: var(--mono-sans);
 }
@@ -1169,7 +1240,7 @@ body {
 .btn-generate-brief {
   padding: 11px 22px;
   background: var(--mono-ink);
-  color: #ffffff;
+  color: var(--mono-on-ink);
   font-size: 13px;
   font-weight: 600;
   border: none;
@@ -1198,11 +1269,11 @@ body {
   display: none;
   margin-top: 16px;
   padding: 12px 14px;
-  background: #edf7ed;
-  border: 1px solid #c8e6c9;
+  background: var(--mono-success-bg);
+  border: 1px solid var(--mono-success-border);
   border-radius: 4px;
   font-size: 13px;
-  color: #1e4620;
+  color: var(--mono-success-text);
   line-height: 1.45;
 }
 
@@ -1282,6 +1353,12 @@ body {
 
 /* Print Stylesheet for PDF Export (Standard for Monograph Portfolios) */
 @media print {
+  :root {
+    color-scheme: light !important;
+  }
+  .theme-toggle {
+    display: none !important;
+  }
   body {
     background: #ffffff;
     color: #000000;
