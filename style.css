@@ -147,6 +147,8 @@ body {
   gap: 12px;
   font-family: var(--mono-code);
   font-size: 11px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .tz-pill, .sla-pill {
@@ -154,6 +156,48 @@ body {
   border: 1px solid var(--mono-border);
   padding: 2px 8px;
   border-radius: 4px;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  background: var(--mono-surface);
+  border: 1px solid var(--mono-border);
+  border-radius: 4px;
+  color: var(--mono-ink-muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+/* JS reveals the control; a dead button never shows when scripting is off. */
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  color: var(--mono-ink);
+  border-color: var(--mono-border-strong);
+}
+
+.theme-icon {
+  display: block;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: block;
 }
 
 /* Masthead */
@@ -1309,6 +1353,12 @@ body {
 
 /* Print Stylesheet for PDF Export (Standard for Monograph Portfolios) */
 @media print {
+  :root {
+    color-scheme: light !important;
+  }
+  .theme-toggle {
+    display: none !important;
+  }
   body {
     background: #ffffff;
     color: #000000;
