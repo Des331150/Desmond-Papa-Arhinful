@@ -41,7 +41,7 @@ rewritten with real work.
 
 `index.html` is the portfolio that ships. It uses the `editorial-monograph` design.
 
-- **Identity:** Desmond Papa-Arhinful, backend engineer (Python, FastAPI, Django).
+- **Identity:** Desmond Papa Arhinful, backend engineer (Python, FastAPI, Django).
 - **Content:** three real projects, each with source linked.
   - **Lectiq** — AI study tool. Next.js 16 + React 19 + TypeScript, AI entirely in route
     handlers, OpenRouter gateway, client-side parsing (`pdfjs-dist` for PDF, `JSZip` for

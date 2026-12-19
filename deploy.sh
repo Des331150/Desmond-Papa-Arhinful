@@ -8,7 +8,7 @@
 # Then:  ./deploy.sh
 set -euo pipefail
 
-REPO_SLUG="${REPO_SLUG:-Desmond-Papa-Arhinful}"
+REPO_SLUG="${REPO_SLUG:-DesmondPapaArhinful}"
 GITHUB_USER="${GITHUB_USER:-Des331150}"
 REPO_FULL="$GITHUB_USER/$REPO_SLUG"
 
